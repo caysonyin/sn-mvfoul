@@ -1,5 +1,3 @@
-
-import __future__
 import torch
 from mvaggregate import MVAggregate
 from torchvision.models.video import r3d_18, R3D_18_Weights, MC3_18_Weights, mc3_18
