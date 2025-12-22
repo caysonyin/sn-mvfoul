@@ -1,16 +1,22 @@
 
 # VARS model
 
-# Installation
+# Installation (Python 3.12)
 
-conda create -n vars python=3.9
+Create and activate a local virtual environment inside this folder:
 
-conda activate vars
-
-Install Pytorch with CUDA : https://pytorch.org/get-started/locally/
-
-pip install SoccerNet
-
+```
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+# Install PyTorch with the right CUDA/CPU build: https://pytorch.org/get-started/locally/
+pip install torch==2.3.1 torchvision==0.18.1
 pip install -r requirements.txt
+# The training scripts import Weights & Biases; set `WANDB_MODE=dryrun` if you prefer offline logging.
+```
 
-python main.py --path "path/to/dataset" 
+Start training with:
+
+```
+python main.py --path "path/to/dataset"
+```

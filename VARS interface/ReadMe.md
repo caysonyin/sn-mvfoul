@@ -2,14 +2,13 @@
 
 # Installation
 
-The following instructions will help you install the required libraries to run the tools. The code runs in python 3 and was tested in a conda environment.
+The following instructions will help you install the required libraries to run the tools with Python 3.12 in a virtual environment.
 ```
-conda create -n vars python=3.9
-
-conda activate vars
-
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install torch==2.3.1 torchvision==0.18.1
 pip install -r requirements.txt
-pip install av
 ```
 
 # Download the dataset weights
