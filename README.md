@@ -49,22 +49,18 @@ Our VARS is a multi-view multi-task video architecture, that automatically ident
 
 Our system encodes per-view video features (E), aggregates the view features (A), and classifies different properties of the foul action (C).
 
-Run the following lines to install all the dependencies:
+Set up a Python 3.12 environment for training inside the `VARS model` directory:
 ```
-conda create -n vars python=3.9
-
-conda activate vars
-
-Install Pytorch with CUDA : https://pytorch.org/get-started/locally/
-
-pip install SoccerNet
-
+cd "VARS model"
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+# Install PyTorch for your platform/CUDA setup: https://pytorch.org/get-started/locally/
+pip install torch==2.3.1 torchvision==0.18.1
 pip install -r requirements.txt
-
-pip install pyav
-
+# Training logs rely on Weights & Biases; set `WANDB_MODE=dryrun` if you want to disable remote logging.
 ```
-Unzip the dataset and to start the training, run the following command:
+Unzip the dataset and start training with the following command:
 
 ```
 python main.py --path "path/to/dataset" 
@@ -88,14 +84,14 @@ selected videos. The VARS interface offers top two predictions for the type of f
 
 ![My Image](images/vars_interface.png)
 
-Run the following lines to instal all the dependencies
+Use the same Python 3.12 environment (or create a new one) inside `VARS interface`:
 ```
-conda create -n vars python=3.9
-
-conda activate vars
-
+cd "VARS interface"
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install torch==2.3.1 torchvision==0.18.1
 pip install -r requirements.txt
-pip install av
 ```
 Download the weights of the model: https://drive.google.com/drive/folders/1N0Lv-lcpW8w34_iySc7pnlQ6eFMSDvXn?usp=share_link
 
